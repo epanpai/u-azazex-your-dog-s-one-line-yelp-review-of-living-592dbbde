@@ -19,11 +19,20 @@ MAX_CHARS = 199
 
 
 def check(line: str) -> str:
-    """Enforce the gate locally: one line, 1-199 characters, not blank."""
+    """Enforce the gate locally: one line, 1-199 characters, not blank.
+
+    Also require the Yelp shape the brief asks for: a rating up front
+    and a verdict at the end, so a future edit cannot quietly drop
+    either half of the review.
+    """
     if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError(f"line is {len(line)} chars, gate is 1-{MAX_CHARS}")
     if "\n" in line or not line.strip():
         raise ValueError("line must be a single non-blank line")
+    if not line.startswith("4/5."):
+        raise ValueError("review must open with its rating")
+    if "isn't leaving" not in line:
+        raise ValueError("review must end with the dog staying")
     return line
 
 
